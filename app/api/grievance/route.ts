@@ -1,0 +1,3 @@
+import { z } from "zod";
+const schema=z.object({name:z.string().trim().min(2).max(100),email:z.email(),phone:z.string().trim().regex(/^[+\d\s()-]{8,18}$/),type:z.string().min(1).max(80),note:z.string().trim().min(10).max(2000)});
+export async function POST(request:Request){ try { const parsed=schema.safeParse(await request.json()); if(!parsed.success) return Response.json({error:"Please check the form details and try again."},{status:400}); return Response.json({ok:true,message:"Your grievance has been received.",reference:`KHP-${Date.now().toString().slice(-7)}`},{status:201}); } catch { return Response.json({error:"Invalid request body."},{status:400}); } }
